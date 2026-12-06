@@ -7,34 +7,16 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-/* Scrollbar: thin sky-blue thumb on the page background, deep blue while hovered/dragged */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border: 3px solid var(--bg);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover,
-::-webkit-scrollbar-thumb:active {
-  background: var(--hover);
-}
-::-webkit-scrollbar-corner {
-  background: var(--bg);
-}
-/* Firefox has no ::-webkit-scrollbar, so it gets the standard properties instead */
-@supports not selector(::-webkit-scrollbar) {
-  html {
-    scrollbar-width: thin;
-    scrollbar-color: var(--accent) var(--bg);
-  }
+/* Native page scrollbar is hidden and replaced by <SpiderScrollbar /> */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 body {

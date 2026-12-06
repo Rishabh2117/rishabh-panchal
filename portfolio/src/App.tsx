@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { Cursor } from './components/Cursor';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { SpiderScrollbar } from './components/SpiderScrollbar';
 import { useButtonFill } from './hooks/useButtonFill';
 import { Home } from './pages/Home';
 import { NotFound } from './pages/NotFound';
@@ -41,6 +42,7 @@ export default function App() {
         Skip to content
       </a>
       <Cursor />
+      <SpiderScrollbar />
       <Navbar />
       <main id="main" tabIndex={-1}>
         {/* Start each new route at the top once the old page has left */}

@@ -1,0 +1,237 @@
+/* Custom Spider-Man scrollbar anchored to the extreme right viewport edge */
+.spider-scrollbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 36px;
+  z-index: 120;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+  contain: layout style;
+}
+
+.spider-scrollbar[data-scrollable='true'] {
+  opacity: 1;
+}
+
+/* Interactive rail (desktop fine-pointer only) */
+.spider-scrollbar__track {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Subtle vertical track rail integrated into the dark theme */
+.spider-scrollbar__rail {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  right: 17.25px;
+  width: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.08),
+    var(--line) 12%,
+    var(--line) 88%,
+    rgba(255, 255, 255, 0.08)
+  );
+  transition:
+    background-color 0.2s,
+    width 0.2s;
+  pointer-events: none;
+}
+
+.spider-scrollbar__track:hover .spider-scrollbar__rail,
+.spider-scrollbar[data-dragging='true'] .spider-scrollbar__rail {
+  width: 2px;
+  right: 17px;
+  background: rgba(148, 163, 184, 0.32);
+}
+
+/* Top web-anchor knot */
+.spider-scrollbar__anchor {
+  position: absolute;
+  top: 6px;
+  right: 15px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f1f5f9 25%, rgba(203, 213, 225, 0.35) 100%);
+  box-shadow: 0 0 6px rgba(226, 232, 240, 0.35);
+  pointer-events: none;
+}
+
+/* Dynamic silver web thread stretching down to Spider-Man */
+.spider-scrollbar__web {
+  position: absolute;
+  top: 9px;
+  right: 17.25px;
+  width: 1.5px;
+  height: 1px;
+  transform-origin: top center;
+  background: linear-gradient(
+    to bottom,
+    rgba(241, 245, 249, 0.9),
+    rgba(203, 213, 225, 0.7)
+  );
+  box-shadow: 0 0 4px rgba(226, 232, 240, 0.24);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Spider-Man sprite container positioned along the rail */
+.spider-scrollbar__hero {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
+  transition: filter 0.2s var(--ease-out);
+}
+
+.spider-scrollbar__hero:hover {
+  filter: drop-shadow(0 4px 10px rgba(230, 57, 70, 0.32))
+    drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+}
+
+.spider-scrollbar[data-dragging='true'] .spider-scrollbar__hero {
+  cursor: grabbing;
+  filter: drop-shadow(0 5px 14px rgba(230, 57, 70, 0.45))
+    drop-shadow(0 2px 8px rgba(0, 0, 0, 0.85));
+}
+
+/* Respect custom coordinate cursor on desktop while dragging/hovering */
+html.has-custom-cursor .spider-scrollbar__track,
+html.has-custom-cursor .spider-scrollbar__hero {
+  cursor: none;
+}
+
+.spider-scrollbar__sway {
+  width: 36px;
+  height: 48px;
+  transform-origin: 50% 10%;
+  will-change: transform;
+}
+
+.spider-scrollbar__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+/* Pose cross-fade & organic tuck transition */
+.spider-scrollbar__pose {
+  transform-box: view-box;
+  transform-origin: 36px 48px;
+  transition:
+    opacity 0.22s var(--ease-out),
+    transform 0.24s var(--ease-out);
+}
+
+.spider-scrollbar[data-pose='down'] .spider-scrollbar__pose--down {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.spider-scrollbar[data-pose='down'] .spider-scrollbar__pose--up {
+  opacity: 0;
+  transform: scale(0.84) rotate(12deg);
+}
+
+.spider-scrollbar[data-pose='up'] .spider-scrollbar__pose--down {
+  opacity: 0;
+  transform: scale(0.84) rotate(-12deg);
+}
+
+.spider-scrollbar[data-pose='up'] .spider-scrollbar__pose--up {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* Limb pivots for fluid climbing gait */
+.spider-limb {
+  transform-box: view-box;
+  will-change: transform;
+}
+
+.spider-limb--arm-l {
+  transform-origin: 25px 35px;
+}
+
+.spider-limb--arm-r {
+  transform-origin: 47px 35px;
+}
+
+.spider-limb--leg-l {
+  transform-origin: 30px 59px;
+}
+
+.spider-limb--leg-r {
+  transform-origin: 42px 59px;
+}
+
+.spider-torso-rock {
+  transform-box: view-box;
+  transform-origin: 36px 50px;
+  will-change: transform;
+}
+
+/* Mobile & coarse-pointer devices: slim 14px track, ~20px sprite, strictly decorative */
+@media (max-width: 768px), (pointer: coarse) {
+  .spider-scrollbar {
+    width: 14px;
+  }
+
+  .spider-scrollbar__track,
+  .spider-scrollbar__hero {
+    pointer-events: none;
+    cursor: default;
+  }
+
+  .spider-scrollbar__rail {
+    right: 6.5px;
+    width: 1px;
+  }
+
+  .spider-scrollbar__anchor {
+    right: 5px;
+    width: 4px;
+    height: 4px;
+  }
+
+  .spider-scrollbar__web {
+    right: 6.5px;
+    width: 1px;
+  }
+
+  .spider-scrollbar__hero {
+    right: -2px;
+    width: 18px;
+    height: 24px;
+  }
+
+  .spider-scrollbar__sway {
+    width: 18px;
+    height: 24px;
+  }
+}
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .spider-scrollbar__pose {
+    transition-duration: 0.01ms;
+  }
+}
