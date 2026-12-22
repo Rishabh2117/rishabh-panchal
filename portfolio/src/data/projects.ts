@@ -238,7 +238,7 @@ export const projects: Project[] = [
     sector: 'Emergency safety / Disaster relief',
     platform: 'Product Design',
     summary:
-      'A next-generation civil survival capsule engineered for catastrophic flooding, earthquakes, and building collapses — 3 occupants, 24–72 hours of closed-atmosphere life support, 406 MHz GNSS distress beacon, and a 120 kN crush-tested exoskeleton roll-cage.',
+      'A next-generation civil survival capsule engineered for catastrophic flooding, earthquakes, and building collapses — 3 occupants, continuous CO₂ filtration, 406 MHz GNSS distress beacon, and a 120 kN crush-tested exoskeleton roll-cage.',
     contribution: [
       'Full product concept and mission profile',
       'Structural system design: HDPE shell, Ti/Al internal frame, Chromoly roll-cage',
